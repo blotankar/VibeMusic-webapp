@@ -1,5 +1,5 @@
 // client/src/components/Room.jsx
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useParams } from "react-router-dom";
 import { socket } from "../socket";
 import "./Room.css";
@@ -108,50 +108,45 @@ socket.on("chat_message", (msg) => {
     console.log("Current video state:", currentVideo);
   }, [currentVideo]);
 
-  useEffect(() => {
-  if (roomData?.currentSong?.title) {
-    fetchRecommendations(roomData.currentSong.title);
-  }
-}, [roomData?.currentSong]);
+  // ------------------------------
+  // Fetch recommended songs
+  // ------------------------------
+  const fetchRecommendations = useCallback(async (title, currentVideoId) => {
+    try {
+      let artist = title;
 
-// ------------------------------
-// Fetch recommended songs
-// ------------------------------
-const fetchRecommendations = async (title) => {
-  try {
+      if (title.includes(" - ")) {
+        artist = title.split(" - ")[1];
+      } else if (title.includes("|")) {
+        artist = title.split("|")[0];
+      }
 
-    let artist = title;
+      const res = await fetch(
+        `http://localhost:3001/search?q=${encodeURIComponent(
+          artist + " songs"
+        )}`
+      );
 
-    if (title.includes(" - ")) {
-      artist = title.split(" - ")[1];
-    } else if (title.includes("|")) {
-      artist = title.split("|")[0];
+      if (!res.ok) return;
+
+      let data = await res.json();
+
+      // Remove the currently playing song
+      data = data.filter((song) => song.videoId !== currentVideoId);
+
+      // Show first 8 recommendations
+      setRecommendedSongs(data.slice(0, 8));
+    } catch (err) {
+      console.log(err);
     }
+  }, []);
 
-    const res = await fetch(
-      `http://localhost:3001/search?q=${encodeURIComponent(
-        artist + " songs"
-      )}`
-    );
+  useEffect(() => {
+    if (roomData?.currentSong?.title) {
+      fetchRecommendations(roomData.currentSong.title, roomData.currentSong.videoId);
+    }
+    }, [roomData?.currentSong, fetchRecommendations]);
 
-    if (!res.ok) return;
-
-    let data = await res.json();
-
-    // Remove the currently playing song
-    data = data.filter(
-      (song) => song.videoId !== roomData.currentSong.videoId
-    );
-
-    // Show first 8 recommendations
-    setRecommendedSongs(data.slice(0, 8));
-  } catch (err) {
-    console.log(err);
-  }
-};
-
-// ------------------------------
-// Search songs
 // ------------------------------
 const handleSearch = async (query = searchQuery) => {
   if (!query.trim()) {
@@ -385,7 +380,6 @@ const handleSearch = async (query = searchQuery) => {
         <div className="chat-messages">
           {messages.map((msg, i) => {
             const senderName = msg.name || msg.user || "Guest";
-            const senderId = msg.user || senderName;
             return (
               <div
                 key={i}
