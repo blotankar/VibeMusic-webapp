@@ -80,27 +80,3 @@ http://localhost:3000
 
 ---
 
-## 🐞 Common Issues
-
-* **npm command not found** → Install Node.js
-* **Port already in use** → Stop old servers or change port
-* **Socket not connecting** → Ensure backend is running and ports match
-
----
-
-## 📌 Future Enhancements
-
-* User authentication
-* Playlists & queue system
-* Improved UI/UX
-* Music streaming API integration
-
----
-
-## 👩‍💻 Author
-
-Built as a learning project to explore full-stack development and real-time communication using Socket.IO.
-
----
-
-Feel free to customize and extend this project 🎧✨
