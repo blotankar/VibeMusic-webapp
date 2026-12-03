@@ -80,3 +80,27 @@ http://localhost:3000
 
 ---
 
+---
+
+## 📸 Screenshots
+
+<p align="center">
+  <img src="screenshots/1.png" width="48%" alt="Screenshot 1"/>
+  <img src="screenshots/2.png" width="48%" alt="Screenshot 2"/>
+</p>
+
+<p align="center">
+  <img src="screenshots/3.png" width="48%" alt="Screenshot 3"/>
+  <img src="screenshots/4.png" width="48%" alt="Screenshot 4"/>
+</p>
+
+<p align="center">
+  <img src="screenshots/5.png" width="48%" alt="Screenshot 5"/>
+  <img src="screenshots/6.png" width="48%" alt="Screenshot 6"/>
+</p>
+
+<p align="center">
+  <img src="screenshots/7.png" width="65%" alt="Screenshot 7"/>
+</p>
+
+---
